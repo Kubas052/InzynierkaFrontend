@@ -1,0 +1,54 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+    <tr>
+      @for (col of columns; track col.key) {
+        <th [style.width]="col.width" [style.text-align]="col.align || 'left'">
+          {{ col.label }}
+        </th>
+      }
+      @if (actions.length) {
+        <th class="actions-col">Akcje</th>
+      }
+    </tr>
+    </thead>
+    <tbody>
+      @if (loading) {
+        <tr>
+          <td [attr.colspan]="columns.length + (actions.length ? 1 : 0)" class="state-cell">
+            Ładowanie...
+          </td>
+        </tr>
+      } @else if (!rows.length) {
+        <tr>
+          <td [attr.colspan]="columns.length + (actions.length ? 1 : 0)" class="state-cell">
+            {{ emptyMessage }}
+          </td>
+        </tr>
+      } @else {
+        @for (row of rows; track row.id ?? $index) {
+          <tr>
+            @for (col of columns; track col.key) {
+              <td [style.text-align]="col.align || 'left'">
+                {{ getCellValue(row, col.key) }}
+              </td>
+            }
+            @if (actions.length) {
+              <td class="actions-cell">
+                @for (act of actions; track act.action) {
+                  <button
+                    type="button"
+                    [class]="'action-btn action-' + (act.variant || 'primary')"
+                    (click)="onAction(act.action, row)"
+                  >
+                    {{ act.label }}
+                  </button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

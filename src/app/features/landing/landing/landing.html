@@ -1,0 +1,75 @@
+<div class="landing">
+  <header>
+    <span class="brand">System zarządzania zasobami</span>
+    <a routerLink="/login" class="nav-link">Zaloguj się</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Placówka oświatowa</p>
+    <h1>Zarządzaj zasobami szkoły w jednym miejscu</h1>
+    <p class="lead">
+      Identyfikacja sprzętu kodami QR, interaktywna mapa budynku, raporty
+      inwentaryzacyjne i praca offline z synchronizacją.
+    </p>
+    <a routerLink="/login">
+      <app-button variant="primary" size="lg">Zaloguj się</app-button>
+    </a>
+  </section>
+
+  <section class="block">
+    <h2>Możliwości systemu</h2>
+    <p class="sub">Cztery filary sprawnego zarządzania zasobami.</p>
+    <div class="grid grid-4">
+      <app-card title="Identyfikacja QR" [hoverable]="true">
+        <p>Każdy zasób otrzymuje unikalny kod QR. Skanowanie telefonem pokazuje lokalizację, stan i osobę odpowiedzialną.</p>
+      </app-card>
+      <app-card title="Mapa budynku" [hoverable]="true">
+        <p>Interaktywna mapa SVG pokazuje rozmieszczenie sprzętu w salach i na piętrach.</p>
+      </app-card>
+      <app-card title="Raporty" [hoverable]="true">
+        <p>Generowanie raportów PDF i Excel: inwentaryzacja, wartości księgowe, stan techniczny.</p>
+      </app-card>
+      <app-card title="Tryb offline" [hoverable]="true">
+        <p>Praca bez internetu z kolejką operacji. Po powrocie do sieci zmiany synchronizują się automatycznie.</p>
+      </app-card>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <h2>Role w systemie</h2>
+    <p class="sub">Dostęp dopasowany do obowiązków.</p>
+    <div class="grid grid-3">
+      <app-card title="Administrator">
+        <p>Pełny dostęp, zarządzanie użytkownikami, rolami i uprawnieniami.</p>
+      </app-card>
+      <app-card title="Technik">
+        <p>Zarządzanie zasobami, lokalizacjami, kategoriami i raportami.</p>
+      </app-card>
+      <app-card title="Woźny">
+        <p>Zmiana stanu technicznego, przemieszczanie zasobów, notatki serwisowe.</p>
+      </app-card>
+      <app-card title="Nauczyciel">
+        <p>Przeglądanie zasobów, zgłaszanie usterek, przemieszczanie sprzętu.</p>
+      </app-card>
+      <app-card title="Dyrektor">
+        <p>Wgląd w raporty finansowe, inwentaryzacyjne i listę użytkowników.</p>
+      </app-card>
+      <app-card title="Organ kontrolny">
+        <p>Raporty i historia zmian w trybie tylko do odczytu.</p>
+      </app-card>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Gotowy do rozpoczęcia?</h2>
+    <p>Zaloguj się, aby przejść do panelu zarządzania.</p>
+    <a routerLink="/login">
+      <app-button variant="secondary" size="lg">Przejdź do logowania</app-button>
+    </a>
+  </section>
+
+  <footer>
+    <span>System zarządzania zasobami placówki oświatowej</span>
+    <span>Projekt inżynierski</span>
+  </footer>
+</div>

@@ -1,0 +1,27 @@
+<div class="field">
+  @if (label) {
+    <label class="label">
+      {{ label }}
+      @if (required) {
+        <span class="required">*</span>
+      }
+    </label>
+  }
+  <select
+    [value]="value ?? ''"
+    [disabled]="disabled"
+    [class.select-error]="!!error"
+    (change)="onSelectionChange($event)"
+    (blur)="onBlur()"
+  >
+    <option value="" disabled>{{ placeholder }}</option>
+    @for (opt of options; track opt.value) {
+      <option [value]="opt.value">{{ opt.label }}</option>
+    }
+  </select>
+  @if (error) {
+    <small class="error">{{ error }}</small>
+  } @else if (hint) {
+    <small class="hint">{{ hint }}</small>
+  }
+</div>

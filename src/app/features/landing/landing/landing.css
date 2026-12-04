@@ -1,0 +1,112 @@
+.landing {
+  color: var(--text-primary);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 100;
+}
+
+.brand {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero {
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  margin: 0 auto var(--space-5);
+  max-width: 800px;
+  color: var(--text-primary);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0 0 var(--space-4);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto var(--space-8);
+}
+
+.block {
+  padding: var(--space-16) var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.block.alt {
+  background: var(--surface-secondary);
+  max-width: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.block h2 {
+  font-size: 1.75rem;
+  text-align: center;
+  margin: 0 0 var(--space-2);
+  color: var(--text-primary);
+}
+
+.sub {
+  text-align: center;
+  color: var(--text-secondary);
+  margin: 0 auto var(--space-8);
+  max-width: 600px;
+}
+
+.cta {
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+  background: var(--primary-light);
+  border-top: 1px solid var(--primary-border);
+  border-bottom: 1px solid var(--primary-border);
+}
+
+.cta h2 {
+  font-size: 1.75rem;
+  margin: 0 0 var(--space-2);
+  color: var(--primary-active);
+}
+
+.cta p {
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-6);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-6);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  background: var(--surface);
+}
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero, .block, .cta { padding: var(--space-12) var(--space-4); }
+  footer { flex-direction: column; gap: var(--space-2); text-align: center; }
+}

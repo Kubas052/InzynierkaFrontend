@@ -1,0 +1,6 @@
+<div [class]="'loader-wrap' + (fullscreen ? ' loader-fullscreen' : '')">
+  <div [class]="'loader loader-' + size"></div>
+  @if (text) {
+    <p class="loader-text">{{ text }}</p>
+  }
+</div>
