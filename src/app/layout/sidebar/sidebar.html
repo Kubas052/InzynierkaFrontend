@@ -1,1 +1,32 @@
-<p>sidebar works!</p>
+<aside class="sidebar" [class.collapsed]="layout.sidebarCollapsed()">
+  <div class="sidebar__brand">
+    <div class="sidebar__logo">SZZ</div>
+    @if (!layout.sidebarCollapsed()) {
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-title">System Zasobów</span>
+        <span class="sidebar__brand-sub">Placówka oświatowa</span>
+      </div>
+    }
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (item of visibleItems(); track item.route) {
+      <a
+        class="sidebar__link"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [title]="layout.sidebarCollapsed() ? item.label : ''"
+        (click)="layout.closeMobileSidebar()"
+      >
+        <app-icon [name]="item.icon" />
+        @if (!layout.sidebarCollapsed()) {
+          <span class="sidebar__label">{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <button class="sidebar__collapse" type="button" (click)="layout.toggleSidebar()">
+    {{ layout.sidebarCollapsed() ? '»' : '«' }}
+  </button>
+</aside>

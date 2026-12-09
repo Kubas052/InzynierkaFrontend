@@ -1,0 +1,283 @@
+﻿Folder PATH listing for volume Else
+Volume serial number is CA1D-7547
+E:.
+|   base.css
+|   index.html
+|   layout.css
+|   main.ts
+|   structure.txt
+|   styles.css
+|   tokens.css
+|   
++---app
+|   |   app.config.ts
+|   |   app.css
+|   |   app.html
+|   |   app.routes.ts
+|   |   app.spec.ts
+|   |   app.ts
+|   |   
+|   +---core
+|   |   +---api
+|   |   |       api.ts
+|   |   |       
+|   |   +---auth
+|   |   |       auth-guard.ts
+|   |   |       auth-interceptor.ts
+|   |   |       auth.ts
+|   |   |       
+|   |   +---models
+|   |   |       api.model.ts
+|   |   |       asset.model.ts
+|   |   |       user.model.ts
+|   |   |       
+|   |   \---services
+|   |           layout.ts
+|   |           notification.ts
+|   |           
+|   +---features
+|   |   +---assets
+|   |   |   +---asset-detail
+|   |   |   |       asset-detail.css
+|   |   |   |       asset-detail.html
+|   |   |   |       asset-detail.ts
+|   |   |   |       
+|   |   |   +---asset-form
+|   |   |   |       asset-form.css
+|   |   |   |       asset-form.html
+|   |   |   |       asset-form.ts
+|   |   |   |       
+|   |   |   +---asset-history
+|   |   |   |       asset-history.css
+|   |   |   |       asset-history.html
+|   |   |   |       asset-history.ts
+|   |   |   |       
+|   |   |   +---asset-list
+|   |   |   |       asset-list.css
+|   |   |   |       asset-list.html
+|   |   |   |       asset-list.ts
+|   |   |   |       
+|   |   |   \---asset-qr
+|   |   |           asset-qr.css
+|   |   |           asset-qr.html
+|   |   |           asset-qr.ts
+|   |   |           
+|   |   +---auth
+|   |   |   +---forgot-password
+|   |   |   |       forgot-password.css
+|   |   |   |       forgot-password.html
+|   |   |   |       forgot-password.ts
+|   |   |   |       
+|   |   |   +---login
+|   |   |   |       login.css
+|   |   |   |       login.html
+|   |   |   |       login.ts
+|   |   |   |       
+|   |   |   \---register
+|   |   |           register.css
+|   |   |           register.html
+|   |   |           register.ts
+|   |   |           
+|   |   +---categories
+|   |   |   +---category-form
+|   |   |   |       category-form.css
+|   |   |   |       category-form.html
+|   |   |   |       category-form.ts
+|   |   |   |       
+|   |   |   \---category-list
+|   |   |           category-list.css
+|   |   |           category-list.html
+|   |   |           category-list.ts
+|   |   |           
+|   |   +---dashboard
+|   |   |   +---dashboard
+|   |   |   |       dashboard.css
+|   |   |   |       dashboard.html
+|   |   |   |       dashboard.ts
+|   |   |   |       
+|   |   |   \---widgets
+|   |   |       +---chart-bar
+|   |   |       |       chart-bar.css
+|   |   |       |       chart-bar.html
+|   |   |       |       chart-bar.ts
+|   |   |       |       
+|   |   |       +---chart-line
+|   |   |       |       chart-line.css
+|   |   |       |       chart-line.html
+|   |   |       |       chart-line.ts
+|   |   |       |       
+|   |   |       +---chart-pie
+|   |   |       |       chart-pie.css
+|   |   |       |       chart-pie.html
+|   |   |       |       chart-pie.ts
+|   |   |       |       
+|   |   |       +---quick-actions
+|   |   |       |       quick-actions.css
+|   |   |       |       quick-actions.html
+|   |   |       |       quick-actions.ts
+|   |   |       |       
+|   |   |       +---recent-activity
+|   |   |       |       recent-activity.css
+|   |   |       |       recent-activity.html
+|   |   |       |       recent-activity.ts
+|   |   |       |       
+|   |   |       \---stat-card
+|   |   |               stat-card.css
+|   |   |               stat-card.html
+|   |   |               stat-card.ts
+|   |   |               
+|   |   +---landing
+|   |   |   \---landing
+|   |   |           landing.css
+|   |   |           landing.html
+|   |   |           landing.ts
+|   |   |           
+|   |   +---locations
+|   |   |   +---location-form
+|   |   |   |       location-form.css
+|   |   |   |       location-form.html
+|   |   |   |       location-form.ts
+|   |   |   |       
+|   |   |   \---location-list
+|   |   |           location-list.css
+|   |   |           location-list.html
+|   |   |           location-list.ts
+|   |   |           
+|   |   +---map
+|   |   |   +---building-map
+|   |   |   |       building-map.css
+|   |   |   |       building-map.html
+|   |   |   |       building-map.ts
+|   |   |   |       
+|   |   |   \---map-legend
+|   |   |           map-legend.css
+|   |   |           map-legend.html
+|   |   |           map-legend.ts
+|   |   |           
+|   |   +---reports
+|   |   |   +---report-financial
+|   |   |   |       report-financial.css
+|   |   |   |       report-financial.html
+|   |   |   |       report-financial.ts
+|   |   |   |       
+|   |   |   +---report-status
+|   |   |   |       report-status.css
+|   |   |   |       report-status.html
+|   |   |   |       report-status.ts
+|   |   |   |       
+|   |   |   \---reports
+|   |   |           reports.css
+|   |   |           reports.html
+|   |   |           reports.ts
+|   |   |           
+|   |   \---users
+|   |       +---user-detail
+|   |       |       user-detail.css
+|   |       |       user-detail.html
+|   |       |       user-detail.ts
+|   |       |       
+|   |       +---user-form
+|   |       |       user-form.css
+|   |       |       user-form.html
+|   |       |       user-form.ts
+|   |       |       
+|   |       +---user-groups
+|   |       |       user-groups.css
+|   |       |       user-groups.html
+|   |       |       user-groups.ts
+|   |       |       
+|   |       \---user-list
+|   |               user-list.css
+|   |               user-list.html
+|   |               user-list.ts
+|   |               
+|   +---layout
+|   |   +---footer
+|   |   |       footer.css
+|   |   |       footer.html
+|   |   |       footer.ts
+|   |   |       
+|   |   +---page-header
+|   |   |       page-header.css
+|   |   |       page-header.html
+|   |   |       page-header.ts
+|   |   |       
+|   |   +---shell
+|   |   |       shell.css
+|   |   |       shell.html
+|   |   |       shell.ts
+|   |   |       
+|   |   +---sidebar
+|   |   |       sidebar.css
+|   |   |       sidebar.html
+|   |   |       sidebar.ts
+|   |   |       
+|   |   \---topbar
+|   |           topbar.css
+|   |           topbar.html
+|   |           topbar.ts
+|   |           
+|   \---shared
+|       +---directives
+|       |       click-outside.ts
+|       |       has-permission.ts
+|       |       
+|       +---pipes
+|       |       role-label-pipe.ts
+|       |       status-label-pipe.ts
+|       |       
+|       \---ui
+|           +---badge
+|           |       badge.css
+|           |       badge.html
+|           |       badge.ts
+|           |       
+|           +---button
+|           |       button.css
+|           |       button.html
+|           |       button.ts
+|           |       
+|           +---card
+|           |       card.css
+|           |       card.html
+|           |       card.ts
+|           |       
+|           +---confirm-dialog
+|           |       confirm-dialog.css
+|           |       confirm-dialog.html
+|           |       confirm-dialog.ts
+|           |       
+|           +---empty-state
+|           |       empty-state.css
+|           |       empty-state.html
+|           |       empty-state.ts
+|           |       
+|           +---input
+|           |       input.css
+|           |       input.html
+|           |       input.ts
+|           |       
+|           +---loader
+|           |       loader.css
+|           |       loader.html
+|           |       loader.ts
+|           |       
+|           +---modal
+|           |       modal.css
+|           |       modal.html
+|           |       modal.ts
+|           |       
+|           +---select
+|           |       select.css
+|           |       select.html
+|           |       select.ts
+|           |       
+|           \---table
+|                   table.css
+|                   table.html
+|                   table.ts
+|                   
+\---environments
+        environment.development.ts
+        environment.ts
+        

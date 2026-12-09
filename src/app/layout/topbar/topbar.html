@@ -1,1 +1,22 @@
-<p>topbar works!</p>
+<header class="topbar">
+  <button class="topbar__hamburger" type="button" (click)="layout.toggleMobileSidebar()" aria-label="Menu">
+    <app-icon name="menu" [size]="22" />
+  </button>
+
+  <div class="topbar__spacer"></div>
+
+  @if (auth.currentUser(); as user) {
+    <div class="topbar__user">
+      <div class="topbar__user-info">
+        <span class="topbar__user-name">{{ user.first_name }} {{ user.last_name }}</span>
+        <span class="topbar__user-sub">{{ user.department || user.email }}</span>
+      </div>
+      <div class="topbar__avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+    </div>
+  }
+
+  <button class="topbar__logout" type="button" (click)="auth.logout()">
+    <app-icon name="logout" [size]="16" />
+    <span>Wyloguj</span>
+  </button>
+</header>

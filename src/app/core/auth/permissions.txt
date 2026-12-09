@@ -1,0 +1,20 @@
+# Lista wszystkich uprawnien w systemie (codename).
+# Zrodlo: apps/users/models.py, apps/assets/models.py (Meta.permissions).
+# Nie jest importowane w kodzie - dokumentacja dla dev.
+
+# assets
+can_view_assets              - wyswietlanie zasobow
+can_create_assets            - tworzenie zasobow
+can_edit_assets              - edycja danych zasobow
+can_delete_assets            - usuwanie zasobow
+can_change_asset_status      - zmiana stanu technicznego
+can_change_asset_location    - zmiana lokalizacji
+can_change_asset_responsible - zmiana osoby odpowiedzialnej
+can_add_asset_note           - dodawanie notatek do historii
+can_view_asset_financial     - podglad danych finansowych
+can_manage_locations         - zarzadzanie lokalizacjami
+can_manage_categories        - zarzadzanie kategoriami
+
+# users
+can_view_users               - wyswietlanie uzytkownikow
+can_manage_users             - zarzadzanie uzytkownikami i grupami

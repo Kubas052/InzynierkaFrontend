@@ -1,1 +1,30 @@
-<p>dashboard works!</p>
+<div class="dash">
+  <header class="dash__hero">
+    <h1>Dashboard</h1>
+    <p>Przegląd zasobów placówki</p>
+  </header>
+
+  <div class="dash__grid">
+    @for (stat of stats; track stat.label) {
+      <app-card [hoverable]="true">
+        <div class="stat">
+          <span class="stat__label">{{ stat.label }}</span>
+          <span class="stat__value">{{ stat.value }}</span>
+          <app-badge [variant]="stat.variant">{{ stat.hint }}</app-badge>
+        </div>
+      </app-card>
+    }
+  </div>
+
+  <app-card title="Ostatnia aktywność" subtitle="Najnowsze zmiany w systemie">
+    <ul class="activity">
+      @for (item of recent; track item.id) {
+        <li class="activity__row">
+          <app-badge [variant]="item.variant" [dot]="true">zmiana</app-badge>
+          <span class="activity__text">{{ item.text }}</span>
+          <span class="activity__time">{{ item.time }}</span>
+        </li>
+      }
+    </ul>
+  </app-card>
+</div>

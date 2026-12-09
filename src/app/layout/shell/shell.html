@@ -1,1 +1,15 @@
-<p>shell works!</p>
+<div class="shell" [class.collapsed]="layout.sidebarCollapsed()">
+  <app-sidebar />
+
+  <div class="shell__main">
+    <app-topbar />
+    <main class="shell__content">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </div>
+
+  @if (layout.mobileSidebarOpen()) {
+    <div class="shell__overlay" (click)="layout.closeMobileSidebar()"></div>
+  }
+</div>

@@ -1,1 +1,45 @@
-<p>login works!</p>
+<div class="login">
+  <app-card class="login__card" padding="lg">
+    <div class="login__brand">
+      <div class="login__logo">SZZ</div>
+      <h1>System Zarządzania Zasobami</h1>
+      <p>Zaloguj się, aby kontynuować</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login__form">
+      <app-input
+        label="Nazwa użytkownika"
+        type="text"
+        placeholder="np. jan.kowalski"
+        formControlName="username"
+        [required]="true"
+        [error]="usernameError"
+      />
+
+      <app-input
+        label="Hasło"
+        type="password"
+        placeholder="••••••••"
+        formControlName="password"
+        [required]="true"
+        [error]="passwordError"
+      />
+
+      @if (error()) {
+        <div class="login__alert">{{ error() }}</div>
+      }
+
+      <app-button
+        type="submit"
+        variant="primary"
+        size="lg"
+        [fullWidth]="true"
+        [loading]="auth.loading()"
+      >
+        {{ auth.loading() ? 'Logowanie...' : 'Zaloguj się' }}
+      </app-button>
+    </form>
+
+    <p class="login__hint">Tryb demo: dowolne dane logowania.</p>
+  </app-card>
+</div>

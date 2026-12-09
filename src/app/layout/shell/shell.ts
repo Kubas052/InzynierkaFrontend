@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { LayoutService } from '../../core/services/layout';
+import { Sidebar } from '../sidebar/sidebar';
+import { Topbar } from '../topbar/topbar';
+import { Footer } from '../footer/footer';
 
 @Component({
-  imports: [],
   selector: 'app-shell',
-  styleUrl: './shell.css',
+  imports: [RouterOutlet, Sidebar, Topbar, Footer],
   templateUrl: './shell.html',
+  styleUrl: './shell.css',
 })
-export class Shell {}
+export class Shell {
+  protected layout = inject(LayoutService);
+}
