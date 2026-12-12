@@ -1,1 +1,53 @@
-<p>category-list works!</p>
+<div class="category-list">
+  <app-page-header title="Kategorie" subtitle="Kategorie i podkategorie zasobów">
+    <app-button *hasPermission="'can_manage_categories'" [routerLink]="['/app/categories/new']">+ Dodaj kategorię</app-button>
+  </app-page-header>
+
+  <app-card>
+    <div class="category-list__filters">
+      <app-input
+        placeholder="Szukaj po nazwie..."
+        [ngModel]="filterSearch()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <app-table
+      [columns]="columns"
+      [rows]="categories()"
+      [actions]="actions()"
+      [loading]="loading()"
+      [cellTemplates]="cellTemplates()"
+      emptyMessage="Brak kategorii."
+      (actionClick)="onAction($event)"
+    />
+
+    @if (totalPages() > 1) {
+      <div class="category-list__pagination">
+        <app-button size="sm" variant="secondary" [disabled]="page() === 1" (clicked)="prevPage()">Poprzednia</app-button>
+        <span>Strona {{ page() }} z {{ totalPages() }}</span>
+        <app-button size="sm" variant="secondary" [disabled]="page() === totalPages()" (clicked)="nextPage()">Następna</app-button>
+      </div>
+    }
+  </app-card>
+
+  <ng-template #parentCell let-value let-row="row">
+    {{ parentName(row) }}
+  </ng-template>
+
+  <ng-template #childrenCell let-value let-row="row">
+    <app-badge variant="info">{{ row.children?.length ?? 0 }}</app-badge>
+  </ng-template>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    title="Usunąć kategorię?"
+    message="Tej operacji nie można cofnąć. Zasoby w tej kategorii zostaną odłączone."
+    confirmLabel="Usuń"
+    cancelLabel="Anuluj"
+    variant="danger"
+    [loading]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</div>

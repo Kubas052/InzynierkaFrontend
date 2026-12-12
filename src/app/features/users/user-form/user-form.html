@@ -1,1 +1,54 @@
-<p>user-form works!</p>
+<div class="user-form">
+  <app-page-header
+    [title]="isEdit() ? 'Edytuj użytkownika' : 'Nowy użytkownik'"
+    [subtitle]="isEdit() ? 'Zmień dane użytkownika' : 'Dodaj nowego użytkownika'"
+  >
+    <app-button variant="secondary" (clicked)="cancel()">Anuluj</app-button>
+    <app-button [loading]="saving()" [disabled]="loading()" (clicked)="submit()">Zapisz</app-button>
+  </app-page-header>
+
+  @if (loading()) {
+    <p>Ładowanie użytkownika...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-card title="Dane konta">
+        <div class="user-form__grid">
+          <app-input
+            label="Login"
+            formControlName="username"
+            [required]="true"
+            [error]="usernameError"
+          />
+          <app-input label="E-mail" type="email" formControlName="email" />
+          @if (!isEdit()) {
+            <app-input label="Hasło" type="password" formControlName="password" />
+          }
+        </div>
+      </app-card>
+
+      <app-card title="Dane osobowe">
+        <div class="user-form__grid">
+          <app-input label="Imię" formControlName="first_name" />
+          <app-input label="Nazwisko" formControlName="last_name" />
+          <app-input label="Telefon" type="tel" formControlName="phone" />
+          <app-input label="Dział" formControlName="department" />
+        </div>
+      </app-card>
+
+      <app-card title="Przypisanie">
+        <div class="user-form__grid">
+          <app-select
+            label="Grupy"
+            [options]="groupOptions()"
+            [multiple]="true"
+            formControlName="group_ids"
+          />
+        </div>
+        <label class="user-form__checkbox">
+          <input type="checkbox" formControlName="is_active" />
+          <span>Konto aktywne</span>
+        </label>
+      </app-card>
+    </form>
+  }
+</div>

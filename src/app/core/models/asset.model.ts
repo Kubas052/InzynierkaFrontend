@@ -1,3 +1,5 @@
+export type AssetStatus = 'operational' | 'damaged' | 'under_repair' | 'disposed';
+
 export interface Location {
   id: number;
   name: string;
@@ -25,7 +27,7 @@ export interface Asset {
   purchase_date: string | null;
   initial_value: string | null;
   depreciation_value: string;
-  status: 'operational' | 'damaged' | 'under_repair' | 'disposed';
+  status: AssetStatus;
   category: Category | null;
   current_location: Location | null;
   responsible_person: string | null;
@@ -43,4 +45,29 @@ export interface AssetHistory {
   new_value: string | null;
   changed_by: string | null;
   timestamp: string;
+}
+
+export interface AssetListFilters {
+  status?: AssetStatus | '';
+  category?: number | '';
+  current_location?: number | '';
+  responsible_person?: number | '';
+  search?: string;
+  page?: number;
+}
+
+export interface AssetPayload {
+  name: string;
+  description?: string | null;
+  manufacturer?: string | null;
+  model?: string | null;
+  serial_number?: string | null;
+  production_year?: number | null;
+  purchase_date?: string | null;
+  initial_value?: string | null;
+  depreciation_value?: string | null;
+  status?: AssetStatus;
+  category_id?: number | null;
+  current_location_id?: number | null;
+  responsible_person_id?: number | null;
 }

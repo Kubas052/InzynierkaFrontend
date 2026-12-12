@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 
 export interface TableColumn {
   key: string;
@@ -13,26 +14,37 @@ export interface TableAction {
   variant?: 'primary' | 'danger';
 }
 
+export interface CellContext {
+  $implicit: unknown;
+  row: unknown;
+}
+
 @Component({
   selector: 'app-table',
-  imports: [],
+  imports: [NgTemplateOutlet],
   templateUrl: './table.html',
   styleUrl: './table.css',
 })
 export class Table {
   @Input() columns: TableColumn[] = [];
-  @Input() rows: any[] = [];
+  @Input() rows: unknown[] = [];
   @Input() actions: TableAction[] = [];
   @Input() loading = false;
   @Input() emptyMessage = 'Brak danych';
+  @Input() cellTemplates: Record<string, TemplateRef<CellContext>> = {};
 
-  @Output() actionClick = new EventEmitter<{ action: string; row: any }>();
+  @Output() actionClick = new EventEmitter<{ action: string; row: unknown }>();
 
-  onAction(action: string, row: any): void {
+  onAction(action: string, row: unknown): void {
     this.actionClick.emit({ action, row });
   }
 
-  getCellValue(row: any, key: string): any {
-    return key.split('.').reduce((acc, part) => acc?.[part], row);
+  getCellValue(row: unknown, key: string): unknown {
+    return key.split('.').reduce<unknown>((acc, part) => {
+      if (acc && typeof acc === 'object' && part in acc) {
+        return (acc as Record<string, unknown>)[part];
+      }
+      return undefined;
+    }, row);
   }
 }

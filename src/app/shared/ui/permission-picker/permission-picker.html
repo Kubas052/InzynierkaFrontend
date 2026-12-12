@@ -1,0 +1,19 @@
+<div class="perm-picker" [class.disabled]="disabled">
+  @for (group of groupedByApp(); track group.app) {
+    <fieldset class="perm-picker__group">
+      <legend class="perm-picker__legend">{{ group.app }}</legend>
+      @for (p of group.items; track p.id) {
+        <label class="perm-picker__item">
+          <input
+            type="checkbox"
+            [checked]="isChecked(p.id)"
+            [disabled]="disabled"
+            (change)="toggle(p.id)"
+          />
+          <span class="perm-picker__label">{{ p.name }}</span>
+          <code class="perm-picker__code">{{ p.codename }}</code>
+        </label>
+      }
+    </fieldset>
+  }
+</div>

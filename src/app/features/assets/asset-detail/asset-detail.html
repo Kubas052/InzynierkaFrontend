@@ -1,1 +1,58 @@
-<p>asset-detail works!</p>
+@if (loading()) {
+  <app-loader text="Ładowanie zasobu..." />
+} @else if (asset(); as a) {
+  <div class="detail">
+    <app-page-header [title]="a.inventory_number" [subtitle]="a.name">
+      <app-button variant="secondary" [routerLink]="['/app/assets']">Wróć</app-button>
+      <app-button variant="secondary" (clicked)="openHistory()">Historia zmian</app-button>
+      <app-button *hasPermission="'can_edit_assets'" (clicked)="edit()">Edytuj</app-button>
+      <app-button *hasPermission="'can_delete_assets'" variant="danger" (clicked)="openDelete()">Usuń</app-button>
+    </app-page-header>
+
+    <div class="detail__grid">
+      <div class="detail__main">
+        <app-card title="Dane podstawowe">
+          <dl class="detail__list">
+            <dt>Nazwa</dt><dd>{{ a.name }}</dd>
+            <dt>Opis</dt><dd>{{ a.description || '-' }}</dd>
+            <dt>Producent</dt><dd>{{ a.manufacturer || '-' }}</dd>
+            <dt>Model</dt><dd>{{ a.model || '-' }}</dd>
+            <dt>Numer seryjny</dt><dd>{{ a.serial_number || '-' }}</dd>
+            <dt>Rok produkcji</dt><dd>{{ a.production_year ?? '-' }}</dd>
+            <dt>Data zakupu</dt><dd>{{ a.purchase_date || '-' }}</dd>
+          </dl>
+        </app-card>
+
+        <app-card title="Klasyfikacja i przypisanie">
+          <dl class="detail__list">
+            <dt>Status</dt>
+            <dd>
+              <app-badge [variant]="statusVariant()">{{ a.status | statusLabel }}</app-badge>
+            </dd>
+            <dt>Kategoria</dt><dd>{{ a.category?.name || '-' }}</dd>
+            <dt>Lokalizacja</dt><dd>{{ a.current_location?.name || '-' }}</dd>
+            <dt>Osoba odpowiedzialna</dt><dd>{{ a.responsible_person || '-' }}</dd>
+          </dl>
+        </app-card>
+      </div>
+
+      <div class="detail__side">
+        <app-asset-qr [assetId]="a.id" />
+      </div>
+    </div>
+
+    <app-confirm-dialog
+      [open]="confirmOpen()"
+      title="Usunąć zasób?"
+      message="Tej operacji nie można cofnąć."
+      confirmLabel="Usuń"
+      cancelLabel="Anuluj"
+      variant="danger"
+      [loading]="deleting()"
+      (confirmed)="confirmDelete()"
+      (cancelled)="cancelDelete()"
+    />
+  </div>
+} @else {
+  <app-empty-state title="Nie znaleziono zasobu" message="Zasób mógł zostać usunięty." />
+}

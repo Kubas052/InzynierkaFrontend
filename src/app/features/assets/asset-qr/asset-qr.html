@@ -1,1 +1,12 @@
-<p>asset-qr works!</p>
+<app-card title="Kod QR" subtitle="Identyfikacja zasobu">
+  @if (loading()) {
+    <app-loader text="Generowanie kodu QR..." />
+  } @else if (error()) {
+    <app-empty-state title="Nie udało się wygenerować kodu QR" message="Spróbuj ponownie później." />
+  } @else if (qrUrl()) {
+    <div class="qr">
+      <img [src]="qrUrl()" alt="Kod QR zasobu" class="qr__image" />
+      <app-button variant="secondary" size="sm" (clicked)="download()">Pobierz PNG</app-button>
+    </div>
+  }
+</app-card>

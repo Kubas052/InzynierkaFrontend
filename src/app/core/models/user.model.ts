@@ -9,6 +9,8 @@ export interface Group {
   id: number;
   name: string;
   is_active?: boolean;
+  permissions?: Permission[];
+  users?: { id: number; username: string }[];
 }
 
 export interface User {

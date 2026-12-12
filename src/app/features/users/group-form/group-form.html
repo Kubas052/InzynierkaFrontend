@@ -1,0 +1,37 @@
+<div class="group-form">
+  <app-page-header
+    [title]="isEdit() ? 'Edytuj grupę' : 'Nowa grupa'"
+    [subtitle]="isEdit() ? 'Zmień dane grupy i uprawnienia' : 'Dodaj nową grupę'"
+  >
+    <app-button variant="secondary" (clicked)="cancel()">Anuluj</app-button>
+    <app-button [loading]="saving()" [disabled]="loading()" (clicked)="submit()">Zapisz</app-button>
+  </app-page-header>
+
+  @if (loading()) {
+    <p>Ładowanie grupy...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-card title="Dane grupy">
+        <div class="group-form__grid">
+          <app-input
+            label="Nazwa grupy"
+            formControlName="name"
+            [required]="true"
+            [error]="nameError"
+          />
+        </div>
+        <label class="group-form__checkbox">
+          <input type="checkbox" formControlName="is_active" />
+          <span>Grupa aktywna</span>
+        </label>
+      </app-card>
+
+      <app-card title="Uprawnienia">
+        <app-permission-picker
+          [permissions]="permissions()"
+          formControlName="permission_ids"
+        />
+      </app-card>
+    </form>
+  }
+</div>

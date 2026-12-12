@@ -1,1 +1,32 @@
-<p>category-form works!</p>
+<div class="category-form">
+  <app-page-header
+    [title]="isEdit() ? 'Edytuj kategorię' : 'Nowa kategoria'"
+    [subtitle]="isEdit() ? 'Zmień dane kategorii' : 'Dodaj nową kategorię'"
+  >
+    <app-button variant="secondary" (clicked)="cancel()">Anuluj</app-button>
+    <app-button [loading]="saving()" [disabled]="loading()" (clicked)="submit()">Zapisz</app-button>
+  </app-page-header>
+
+  @if (loading()) {
+    <p>Ładowanie kategorii...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-card title="Dane kategorii">
+        <div class="category-form__grid">
+          <app-input
+            label="Nazwa"
+            formControlName="name"
+            [required]="true"
+            [error]="nameError"
+          />
+          <app-select
+            label="Kategoria nadrzędna"
+            [options]="parentOptions()"
+            placeholder="Brak (kategoria główna)"
+            formControlName="parent"
+          />
+        </div>
+      </app-card>
+    </form>
+  }
+</div>

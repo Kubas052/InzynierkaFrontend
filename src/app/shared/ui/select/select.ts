@@ -27,18 +27,19 @@ export class Select implements ControlValueAccessor {
   @NgInput() hint = '';
   @NgInput() disabled = false;
   @NgInput() required = false;
+  @NgInput() multiple = false;
 
-  @Output() valueChange = new EventEmitter<string | number>();
+  @Output() valueChange = new EventEmitter<string | number | (string | number)[]>();
 
-  value: string | number | null = null;
-  private propagateChange: (value: string | number) => void = () => {};
+  value: string | number | (string | number)[] | null = null;
+  private propagateChange: (value: string | number | (string | number)[] | null) => void = () => {};
   private onTouched: () => void = () => {};
 
-  writeValue(value: string | number | null): void {
-    this.value = value ?? null;
+  writeValue(value: string | number | (string | number)[] | null): void {
+    this.value = value ?? (this.multiple ? [] : null);
   }
 
-  registerOnChange(fn: (value: string | number) => void): void {
+  registerOnChange(fn: (value: string | number | (string | number)[] | null) => void): void {
     this.propagateChange = fn;
   }
 
@@ -50,12 +51,29 @@ export class Select implements ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
+  isSelected(optValue: string | number): boolean {
+    if (this.multiple) {
+      return Array.isArray(this.value) && this.value.includes(optValue);
+    }
+    return this.value === optValue;
+  }
+
   onSelectionChange(event: Event): void {
     const target = event.target as HTMLSelectElement;
-    const val = target.value;
-    this.value = val;
-    this.propagateChange(val);
-    this.valueChange.emit(val);
+
+    if (this.multiple) {
+      const selected = Array.from(target.options)
+        .filter((o) => o.selected)
+        .map((o) => o.value);
+      this.value = selected;
+      this.propagateChange(selected);
+      this.valueChange.emit(selected);
+    } else {
+      const val = target.value;
+      this.value = val;
+      this.propagateChange(val);
+      this.valueChange.emit(val);
+    }
   }
 
   onBlur(): void {

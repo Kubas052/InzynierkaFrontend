@@ -1,1 +1,77 @@
-<p>user-list works!</p>
+<div class="user-list">
+  <app-page-header title="Użytkownicy" subtitle="Zarządzanie użytkownikami i grupami">
+    <app-button *hasPermission="'can_manage_users'" [routerLink]="['/app/users/new']">+ Dodaj użytkownika</app-button>
+  </app-page-header>
+
+  <div class="user-list__tabs">
+    <a class="user-list__tab active">Użytkownicy</a>
+    <a class="user-list__tab" [routerLink]="['/app/groups']">Grupy</a>
+  </div>
+
+  <app-card>
+    <div class="user-list__filters">
+      <app-input
+        placeholder="Szukaj po loginie, e-mailu, imieniu..."
+        [ngModel]="filterSearch()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+      <app-select
+        [options]="activeOptions"
+        [ngModel]="filterActive()"
+        (ngModelChange)="onActiveChange($event)"
+      />
+      <app-select
+        [options]="groupOptions()"
+        [ngModel]="filterGroup()"
+        (ngModelChange)="onGroupChange($event)"
+      />
+      <app-button variant="secondary" (clicked)="clearFilters()">Wyczyść</app-button>
+    </div>
+
+    <app-table
+      [columns]="columns"
+      [rows]="users()"
+      [actions]="actions()"
+      [loading]="loading()"
+      [cellTemplates]="cellTemplates()"
+      emptyMessage="Brak użytkowników spełniających kryteria."
+      (actionClick)="onAction($event)"
+    />
+
+    @if (totalPages() > 1) {
+      <div class="user-list__pagination">
+        <app-button size="sm" variant="secondary" [disabled]="page() === 1" (clicked)="prevPage()">Poprzednia</app-button>
+        <span>Strona {{ page() }} z {{ totalPages() }}</span>
+        <app-button size="sm" variant="secondary" [disabled]="page() === totalPages()" (clicked)="nextPage()">Następna</app-button>
+      </div>
+    }
+  </app-card>
+
+  <ng-template #groupsCell let-value let-row="row">
+    @if (row.groups?.length) {
+      <div class="user-list__groups">
+        @for (g of row.groups; track g.id) {
+          <app-badge variant="info">{{ g.name }}</app-badge>
+        }
+      </div>
+    } @else {
+      <span class="user-list__muted">-</span>
+    }
+  </ng-template>
+
+  <ng-template #activeCell let-value>
+    <app-badge [variant]="value ? 'success' : 'default'">{{ value ? 'Tak' : 'Nie' }}</app-badge>
+  </ng-template>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    title="Usunąć użytkownika?"
+    message="Tej operacji nie można cofnąć."
+    confirmLabel="Usuń"
+    cancelLabel="Anuluj"
+    variant="danger"
+    [loading]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</div>

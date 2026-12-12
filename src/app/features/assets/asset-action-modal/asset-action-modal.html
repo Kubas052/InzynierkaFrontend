@@ -1,0 +1,41 @@
+<app-modal [open]="isOpen()" [title]="title()" size="sm" (closed)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    @switch (mode) {
+      @case ('status') {
+        <app-select
+          label="Nowy status"
+          [options]="statusOptions"
+          formControlName="status"
+        />
+      }
+      @case ('location') {
+        <app-select
+          label="Nowa lokalizacja"
+          [options]="locations()"
+          placeholder="Wybierz lokalizację..."
+          formControlName="current_location_id"
+        />
+      }
+      @case ('responsible') {
+        <app-select
+          label="Nowa osoba odpowiedzialna"
+          [options]="users()"
+          placeholder="Wybierz osobę..."
+          formControlName="responsible_person_id"
+        />
+      }
+      @case ('note') {
+        <app-input
+          label="Treść notatki"
+          formControlName="text"
+          placeholder="Wpisz treść notatki..."
+        />
+      }
+    }
+  </form>
+
+  <div modal-footer class="asset-action-modal__footer">
+    <app-button variant="secondary" (clicked)="close()">Anuluj</app-button>
+    <app-button [loading]="saving()" (clicked)="submit()">Zapisz</app-button>
+  </div>
+</app-modal>

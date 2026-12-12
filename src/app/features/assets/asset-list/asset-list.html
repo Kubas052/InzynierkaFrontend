@@ -1,1 +1,70 @@
-<p>asset-list works!</p>
+<div class="assets">
+  <header class="assets__toolbar">
+    <div>
+      <h1>Zasoby</h1>
+      <p>Lista wszystkich zasobów placówki</p>
+    </div>
+    <app-button
+      *hasPermission="'can_create_assets'"
+      [routerLink]="['/app/assets/new']"
+    >
+      + Dodaj zasób
+    </app-button>
+  </header>
+
+  <app-card>
+    <div class="assets__filters">
+      <app-input
+        placeholder="Szukaj po nazwie, numerze, serialu..."
+        [ngModel]="filterSearch()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+      <app-select
+        [options]="statusOptions"
+        [ngModel]="filterStatus()"
+        (ngModelChange)="onStatusChange($event)"
+      />
+      <app-button variant="secondary" (clicked)="clearFilters()">Wyczyść</app-button>
+    </div>
+
+    <app-table
+      [columns]="columns"
+      [rows]="assets()"
+      [actions]="actions()"
+      [loading]="loading()"
+      [cellTemplates]="cellTemplates()"
+      emptyMessage="Brak zasobów spełniających kryteria."
+      (actionClick)="onAction($event)"
+    />
+
+    @if (totalPages() > 1) {
+      <div class="assets__pagination">
+        <app-button size="sm" variant="secondary" [disabled]="page() === 1" (clicked)="prevPage()">
+          Poprzednia
+        </app-button>
+        <span>Strona {{ page() }} z {{ totalPages() }}</span>
+        <app-button size="sm" variant="secondary" [disabled]="page() === totalPages()" (clicked)="nextPage()">
+          Następna
+        </app-button>
+      </div>
+    }
+  </app-card>
+
+  <ng-template #statusCell let-value>
+    <app-badge [variant]="value === 'operational' ? 'success' : value === 'damaged' ? 'danger' : value === 'under_repair' ? 'warning' : 'default'">
+      {{ value | statusLabel }}
+    </app-badge>
+  </ng-template>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    title="Usunąć zasób?"
+    message="Tej operacji nie można cofnąć."
+    confirmLabel="Usuń"
+    cancelLabel="Anuluj"
+    variant="danger"
+    [loading]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</div>

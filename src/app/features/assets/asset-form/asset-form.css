@@ -1,0 +1,17 @@
+.asset-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.asset-form form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.asset-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}

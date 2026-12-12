@@ -1,0 +1,40 @@
+.assets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.assets__toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.assets__toolbar h1 {
+  font-size: 1.6rem;
+}
+
+.assets__toolbar p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.assets__filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.assets__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}

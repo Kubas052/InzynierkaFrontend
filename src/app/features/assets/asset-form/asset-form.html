@@ -1,1 +1,118 @@
-<p>asset-form works!</p>
+<div class="asset-form">
+  <app-page-header
+    [title]="isEdit() ? 'Edytuj zasób' : 'Nowy zasób'"
+    [subtitle]="isEdit() ? 'Zmień dane zasobu' : 'Dodaj nowy zasób do systemu'"
+  >
+    <app-button variant="secondary" (clicked)="cancel()">Anuluj</app-button>
+    <app-button [loading]="saving()" [disabled]="loading()" (clicked)="submit()">Zapisz</app-button>
+  </app-page-header>
+
+  @if (loading()) {
+    <p>Ładowanie zasobu...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-card title="Dane podstawowe">
+        <div class="asset-form__grid">
+          <app-input
+            label="Nazwa"
+            formControlName="name"
+            [required]="true"
+            [error]="nameError"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień do edycji danych podstawowych' : ''"
+            placeholder="np. Laptop Dell Latitude"
+          />
+          <app-input
+            label="Opis"
+            formControlName="description"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+            placeholder="Krótki opis zasobu"
+          />
+          <app-input
+            label="Producent"
+            formControlName="manufacturer"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Model"
+            formControlName="model"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Numer seryjny"
+            formControlName="serial_number"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Rok produkcji"
+            type="number"
+            formControlName="production_year"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Data zakupu"
+            type="date"
+            formControlName="purchase_date"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Wartość początkowa"
+            type="number"
+            formControlName="initial_value"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-input
+            label="Umorzenie"
+            type="number"
+            formControlName="depreciation_value"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+        </div>
+      </app-card>
+
+      <app-card title="Klasyfikacja i przypisanie">
+        <div class="asset-form__grid">
+          <app-select
+            label="Status"
+            [options]="statusOptions"
+            formControlName="status"
+            [disabled]="!canEditStatus"
+            [hint]="!canEditStatus ? 'Brak uprawnień do zmiany statusu' : ''"
+          />
+          <app-select
+            label="Kategoria"
+            [options]="categories()"
+            placeholder="Wybierz kategorię..."
+            formControlName="category_id"
+            [disabled]="!canEditBasic"
+            [hint]="!canEditBasic ? 'Brak uprawnień' : ''"
+          />
+          <app-select
+            label="Lokalizacja"
+            [options]="locations()"
+            placeholder="Wybierz lokalizację..."
+            formControlName="current_location_id"
+            [disabled]="!canEditLocation"
+            [hint]="!canEditLocation ? 'Brak uprawnień do zmiany lokalizacji' : ''"
+          />
+          <app-select
+            label="Osoba odpowiedzialna"
+            [options]="users()"
+            placeholder="Wybierz osobę..."
+            formControlName="responsible_person_id"
+            [disabled]="!canEditResponsible"
+            [hint]="!canEditResponsible ? 'Brak uprawnień do zmiany osoby odpowiedzialnej' : ''"
+          />
+        </div>
+      </app-card>
+    </form>
+  }
+</div>

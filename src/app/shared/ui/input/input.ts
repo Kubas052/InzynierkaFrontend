@@ -16,7 +16,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class Input implements ControlValueAccessor {
   @NgInput() label = '';
-  @NgInput() type: 'text' | 'email' | 'password' | 'number' | 'tel' = 'text';
+  @NgInput() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'date' = 'text';
   @NgInput() placeholder = '';
   @NgInput() error = '';
   @NgInput() hint = '';

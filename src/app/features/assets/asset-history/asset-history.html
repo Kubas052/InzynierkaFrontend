@@ -1,1 +1,41 @@
-<p>asset-history works!</p>
+@if (loading()) {
+  <app-loader text="Ładowanie historii..." />
+} @else if (asset(); as a) {
+  <div class="history">
+    <app-page-header
+      title="Historia zmian"
+      [subtitle]="a.inventory_number + ' - ' + a.name"
+    >
+      <app-button variant="secondary" [routerLink]="['/app/assets', a.id]">Wróć do zasobu</app-button>
+    </app-page-header>
+
+    <app-card>
+      @if (history().length) {
+        <ul class="history__list">
+          @for (item of history(); track item.id) {
+            <li class="history__item">
+              <div class="history__head">
+                <app-badge [variant]="variantFor(item.change_type)">
+                  {{ labelFor(item.change_type) }}
+                </app-badge>
+                <span class="history__time">{{ formatDate(item.timestamp) }}</span>
+              </div>
+              <div class="history__body">
+                @if (item.change_type === 'note') {
+                  <span>{{ item.new_value }}</span>
+                } @else {
+                  <span class="history__old">{{ item.old_value || '-' }}</span>
+                  <span class="history__arrow">-></span>
+                  <span class="history__new">{{ item.new_value || '-' }}</span>
+                }
+              </div>
+              <div class="history__meta">Zmienił: {{ item.changed_by || '-' }}</div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-empty-state title="Brak historii" message="Ten zasób nie ma jeszcze żadnych zmian." />
+      }
+    </app-card>
+  </div>
+}

@@ -8,15 +8,17 @@
     </label>
   }
   <select
-    [value]="value ?? ''"
+    [multiple]="multiple"
     [disabled]="disabled"
     [class.select-error]="!!error"
     (change)="onSelectionChange($event)"
     (blur)="onBlur()"
   >
-    <option value="" disabled>{{ placeholder }}</option>
+    @if (!multiple) {
+      <option value="" disabled [selected]="!value">{{ placeholder }}</option>
+    }
     @for (opt of options; track opt.value) {
-      <option [value]="opt.value">{{ opt.label }}</option>
+      <option [value]="opt.value" [selected]="isSelected(opt.value)">{{ opt.label }}</option>
     }
   </select>
   @if (error) {

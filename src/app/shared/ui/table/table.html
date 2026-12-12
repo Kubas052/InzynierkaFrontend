@@ -26,11 +26,17 @@
           </td>
         </tr>
       } @else {
-        @for (row of rows; track row.id ?? $index) {
+        @for (row of rows; track $index) {
           <tr>
             @for (col of columns; track col.key) {
               <td [style.text-align]="col.align || 'left'">
-                {{ getCellValue(row, col.key) }}
+                @if (cellTemplates[col.key]) {
+                  <ng-container
+                    *ngTemplateOutlet="cellTemplates[col.key]; context: { $implicit: getCellValue(row, col.key), row: row }"
+                  />
+                } @else {
+                  {{ getCellValue(row, col.key) }}
+                }
               </td>
             }
             @if (actions.length) {

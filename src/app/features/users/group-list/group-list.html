@@ -1,0 +1,62 @@
+<div class="group-list">
+  <app-page-header title="Grupy" subtitle="Role i przypisane do nich uprawnienia">
+    <app-button *hasPermission="'can_manage_users'" [routerLink]="['/app/groups/new']">+ Dodaj grupę</app-button>
+  </app-page-header>
+
+  <div class="group-list__tabs">
+    <a class="group-list__tab" [routerLink]="['/app/users']">Użytkownicy</a>
+    <a class="group-list__tab active">Grupy</a>
+  </div>
+
+  <app-card>
+    <div class="group-list__filters">
+      <app-input
+        placeholder="Szukaj po nazwie grupy..."
+        [ngModel]="filterSearch()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <app-table
+      [columns]="columns"
+      [rows]="groups()"
+      [actions]="actions()"
+      [loading]="loading()"
+      [cellTemplates]="cellTemplates()"
+      emptyMessage="Brak grup."
+      (actionClick)="onAction($event)"
+    />
+
+    @if (totalPages() > 1) {
+      <div class="group-list__pagination">
+        <app-button size="sm" variant="secondary" [disabled]="page() === 1" (clicked)="prevPage()">Poprzednia</app-button>
+        <span>Strona {{ page() }} z {{ totalPages() }}</span>
+        <app-button size="sm" variant="secondary" [disabled]="page() === totalPages()" (clicked)="nextPage()">Następna</app-button>
+      </div>
+    }
+  </app-card>
+
+  <ng-template #permissionsCell let-value let-row="row">
+    <app-badge variant="info">{{ row.permissions?.length ?? 0 }}</app-badge>
+  </ng-template>
+
+  <ng-template #usersCell let-value let-row="row">
+    <app-badge variant="default">{{ row.users?.length ?? 0 }}</app-badge>
+  </ng-template>
+
+  <ng-template #activeCell let-value>
+    <app-badge [variant]="value ? 'success' : 'default'">{{ value ? 'Tak' : 'Nie' }}</app-badge>
+  </ng-template>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    title="Usunąć grupę?"
+    message="Tej operacji nie można cofnąć."
+    confirmLabel="Usuń"
+    cancelLabel="Anuluj"
+    variant="danger"
+    [loading]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</div>

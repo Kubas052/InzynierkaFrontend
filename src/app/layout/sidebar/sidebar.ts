@@ -26,7 +26,7 @@ export class Sidebar {
     { label: 'Zasoby', icon: 'box', route: '/app/assets', permission: 'can_view_assets' },
     { label: 'Lokalizacje', icon: 'pin', route: '/app/locations', permission: 'can_manage_locations' },
     { label: 'Kategorie', icon: 'tag', route: '/app/categories', permission: 'can_manage_categories' },
-    { label: 'Użytkownicy', icon: 'users', route: '/app/users', permission: 'can_view_users' },
+    { label: 'Użytkownicy / Grupy', icon: 'users', route: '/app/users', permission: 'can_view_users' },
     { label: 'Raporty', icon: 'chart', route: '/app/reports' },
     { label: 'Mapa', icon: 'map', route: '/app/map' },
   ];

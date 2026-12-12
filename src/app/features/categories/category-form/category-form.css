@@ -1,0 +1,17 @@
+.category-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.category-form form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.category-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}

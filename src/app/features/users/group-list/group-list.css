@@ -1,0 +1,49 @@
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group-list__tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.group-list__tab {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.group-list__tab:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.group-list__tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.group-list__filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.group-list__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
