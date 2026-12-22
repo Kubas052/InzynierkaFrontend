@@ -1,0 +1,125 @@
+.map-canvas {
+  width: 100%;
+  max-height: 75vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.map-canvas--edit {
+  cursor: crosshair;
+}
+
+.map-canvas__svg {
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+
+.map-canvas__room {
+  cursor: pointer;
+}
+
+.map-canvas__room--editable {
+  cursor: move;
+}
+
+.map-canvas__room--deletable {
+  cursor: not-allowed;
+}
+
+.map-canvas__room rect,
+.map-canvas__room polygon {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.map-canvas__room:hover rect,
+.map-canvas__room:hover polygon {
+  fill: var(--primary-light);
+  stroke: var(--primary);
+}
+
+.map-canvas__room--selected rect,
+.map-canvas__room--selected polygon {
+  fill: var(--primary-light);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+
+.map-canvas__room--highlighted rect,
+.map-canvas__room--highlighted polygon {
+  fill: var(--accent-light);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.map-canvas__room--deletable rect,
+.map-canvas__room--deletable polygon {
+  fill: var(--danger-bg);
+  stroke: var(--danger);
+}
+
+.map-canvas__label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-primary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.map-canvas__symbol {
+  font-size: 14px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.map-canvas__handle {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2;
+  cursor: nwse-resize;
+}
+
+.map-canvas__handle--vertex {
+  cursor: grab;
+}
+
+
+.map-canvas__asset {
+  cursor: grab;
+}
+
+.map-canvas__asset rect {
+  fill: var(--accent-light);
+  stroke: var(--accent);
+}
+
+.map-canvas__asset text {
+  font-size: 10px;
+  fill: var(--text-primary);
+}
+
+.map-canvas__opening {
+  fill: var(--accent);
+  cursor: pointer;
+}
+
+.map-canvas__opening--window {
+  fill: var(--info);
+}
+
+.map-canvas__block rect {
+  fill: var(--surface-hover);
+  stroke: var(--border-strong);
+}
+
+.map-canvas__outline {
+  fill: var(--surface);
+  stroke: var(--text-primary);
+  stroke-width: 4;
+}

@@ -91,7 +91,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/locations/location-list/location-list').then(m => m.LocationList),
       },
       { path: 'reports', loadComponent: () => import('./features/reports/reports/reports').then(m => m.Reports) },
-      { path: 'map', loadComponent: () => import('./features/map/building-map/building-map').then(m => m.BuildingMap) },
+      {
+        path: 'map',
+        canActivate: [permissionGuard('can_view_maps')],
+        loadComponent: () => import('./features/map/building-map/building-map').then(m => m.BuildingMap),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

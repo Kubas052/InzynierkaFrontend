@@ -1,0 +1,37 @@
+@if (mode === 'site') {
+  @if (canManage) {
+    <div class="site-editor__bar">
+      <app-input placeholder="Nazwa nowego budynku" [ngModel]="newName()" (ngModelChange)="newName.set($event)" />
+      <app-button size="sm" [variant]="tool() === 'add-room' ? 'primary' : 'secondary'" (clicked)="tool.set('add-room')">Narysuj budynek</app-button>
+      <app-button size="sm" [variant]="tool() === 'select' ? 'primary' : 'secondary'" (clicked)="tool.set('select')">Zaznacz</app-button>
+      <app-button size="sm" [variant]="tool() === 'delete' ? 'danger' : 'secondary'" (clicked)="tool.set('delete')">Usuń</app-button>
+      <app-button size="sm" variant="secondary" [disabled]="!selectedId()" (clicked)="openBuilding(selectedId())">Otwórz budynek</app-button>
+      <app-button size="sm" [disabled]="!dirty()" (clicked)="saveSite()">Zapisz</app-button>
+    </div>
+  }
+  <app-map-canvas [width]="2000" [height]="1400" [designData]="siteDesign" [editMode]="canManage" [tool]="tool()"
+                  [selectedRoomId]="selectedId()" (roomSelected)="selectedId.set($event)" (roomClick)="openBuilding($event.roomId)"
+                  (roomCreated)="onBuildingCreated($event)" (roomChanged)="onBuildingChanged($event)" (roomDeleted)="deleteBuilding($event)" />
+} @else {
+  <div class="site-editor__bar">
+    <span>Budynek:</span>
+    @for (name of buildingNames; track name) {
+      <app-button size="sm" [variant]="building() === name ? 'primary' : 'secondary'" (clicked)="selectBuilding(name)">{{ name }}</app-button>
+    } @empty {
+      <span>najpierw narysuj budynek w trybie „Teren”.</span>
+    }
+  </div>
+  @if (building()) {
+    <div class="site-editor__bar">
+      @for (f of floors; track f.id) {
+        <app-button size="sm" [variant]="floorId() === f.id ? 'primary' : 'secondary'" (clicked)="selectFloor(f)">Piętro {{ f.floor }}</app-button>
+      }
+      <app-input placeholder="Numer nowego piętra" [ngModel]="newName()" (ngModelChange)="newName.set($event)" />
+      <app-button size="sm" variant="secondary" (clicked)="addFloor()">Dodaj piętro</app-button>
+      <app-button size="sm" [disabled]="!dirty()" (clicked)="saveOutline()">Zapisz granice</app-button>
+      <app-button size="sm" variant="secondary" [disabled]="!floorId()" (clicked)="openFloor.emit(floorId()!)">Sale na tym piętrze</app-button>
+    </div>
+    <app-map-canvas [width]="2000" [height]="1400" [designData]="outlineDesign" [editMode]="true" tool="select"
+                    selectedRoomId="outline" (roomChanged)="onOutlineChanged($event)" />
+  }
+}

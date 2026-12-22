@@ -1,0 +1,38 @@
+<div class="map-toolbar">
+  <div class="map-toolbar__group">
+    <app-button
+      size="sm"
+      [variant]="tool === 'select' ? 'primary' : 'secondary'"
+      (clicked)="setTool('select')"
+    >Zaznacz</app-button>
+    <app-button
+      size="sm"
+      [variant]="tool === 'add-room' ? 'primary' : 'secondary'"
+      (clicked)="setTool('add-room')"
+    >Dodaj salę</app-button>
+    <app-button
+      size="sm"
+      [variant]="tool === 'delete' ? 'danger' : 'secondary'"
+      (clicked)="setTool('delete')"
+    >Usuń</app-button>
+  </div>
+
+  <div class="map-toolbar__group">
+    <app-button size="sm" [variant]="tool === 'add-door' ? 'primary' : 'secondary'" (clicked)="setTool('add-door')">Drzwi</app-button>
+    <app-button size="sm" [variant]="tool === 'add-window' ? 'primary' : 'secondary'" (clicked)="setTool('add-window')">Okno</app-button>
+    <app-button size="sm" [variant]="tool === 'add-stair' ? 'primary' : 'secondary'" (clicked)="setTool('add-stair')">Schody</app-button>
+    <app-button size="sm" [variant]="tool === 'add-elevator' ? 'primary' : 'secondary'" (clicked)="setTool('add-elevator')">Winda</app-button>
+  </div>
+
+  <div class="map-toolbar__spacer"></div>
+
+  <div class="map-toolbar__group">
+    <app-button size="sm" variant="secondary" (clicked)="onCancel()">Anuluj</app-button>
+    <app-button
+      size="sm"
+      [loading]="saving"
+      [disabled]="!canSave"
+      (clicked)="onSave()"
+    >Zapisz</app-button>
+  </div>
+</div>

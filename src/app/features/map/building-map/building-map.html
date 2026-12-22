@@ -1,1 +1,200 @@
-<p>building-map works!</p>
+<div class="building-map">
+  <app-page-header title="Mapa budynku" subtitle="Interaktywny plan pomieszczeń">
+    @if (mode() === 'floor') {
+      <app-select [options]="buildingOptions()" [ngModel]="selectedMap()?.building" (ngModelChange)="onBuildingChange($event)"
+                  placeholder="Budynek..." [disabled]="editMode()" />
+      <app-select [options]="floorOptions()" [ngModel]="selectedMapId()" (ngModelChange)="onMapChange($event)"
+                  placeholder="Piętro..." [disabled]="editMode()" />
+    }
+    @if (!editMode() && mode() === 'floor' && selectedMap()) {
+      <app-button *hasPermission="'can_manage_maps'" variant="secondary" (clicked)="startEdit()">
+        Edytuj mapę
+      </app-button>
+    }
+  </app-page-header>
+
+  @if (!editMode()) {
+    <div class="building-map__add">
+      <app-button size="sm" [variant]="mode() === 'site' ? 'primary' : 'secondary'" (clicked)="setMode('site')">Teren</app-button>
+      <app-button *hasPermission="'can_manage_maps'" size="sm" [variant]="mode() === 'building' ? 'primary' : 'secondary'" (clicked)="setMode('building')">Budynek</app-button>
+      <app-button size="sm" [variant]="mode() === 'floor' ? 'primary' : 'secondary'" (clicked)="setMode('floor')">Piętro</app-button>
+    </div>
+  }
+
+  @if (mode() === 'site') {
+    <app-site-editor mode="site" [maps]="maps()" (openFloor)="showFloor($event)" />
+  } @else if (mode() === 'building') {
+    <app-site-editor mode="building" [maps]="maps()" (mapsChange)="maps.set($event)" (openFloor)="showFloor($event)" />
+  } @else {
+    @if (selectedMap(); as map) {
+      <p class="building-map__muted">
+        {{ map.building }} / piętro {{ map.floor }}
+        @if (selectedRoomId() && !editMode()) { / {{ selectedRoomLabel() }} }
+      </p>
+    }
+
+    @if (loading()) {
+      <app-loader text="Ładowanie mapy..." />
+    } @else if (!maps().length) {
+      <app-empty-state title="Brak map" message="Dodaj budynek w trybie „Teren” i piętro w trybie „Budynek”." />
+    } @else if (selectedMap(); as map) {
+      @if (editMode()) {
+        <app-map-toolbar
+          [tool]="editorTool()"
+          [saving]="saving()"
+          [canSave]="dirty()"
+          (toolChange)="onToolChange($event)"
+          (save)="saveDesign()"
+          (cancel)="cancelEdit()"
+        />
+      }
+
+      <div class="building-map__layout">
+        <div class="building-map__canvas">
+          <app-map-canvas
+            [width]="2000"
+            [height]="1400"
+            [outline]="map.design_data?.outline ?? []"
+            [designData]="designWithEditableRooms()"
+            [selectedRoomId]="selectedRoomId()"
+            [editMode]="editMode()"
+            [tool]="editorTool()"
+            (roomClick)="onRoomClick($event)"
+            (roomSelected)="selectedRoomId.set($event)"
+            (roomCreated)="onRoomCreated($event)"
+            (roomChanged)="onRoomChanged($event)"
+            (openingsChange)="onOpeningsChange($event)"
+            (blocksChange)="onBlocksChange($event)"
+            (assetSelected)="selectedAssetId.set($event)"
+            [assets]="placements()"
+            [canMove]="canMove()"
+            (assetPlaced)="placeAsset($event)"
+            (roomDeleted)="onRoomDeleted($event)"
+          />
+        </div>
+
+        <div class="building-map__side">
+          @if (editMode() && selectedRoom(); as room) {
+            <app-card title="Właściwości sali">
+              <div class="building-map__form">
+                <app-input
+                  label="Nazwa"
+                  [ngModel]="room.label"
+                  (ngModelChange)="onRoomLabelChange($event)"
+                />
+                <app-select
+                  label="Lokalizacja"
+                  [options]="locationOptions()"
+                  [ngModel]="room.location_id"
+                  (ngModelChange)="onRoomLocationChange($event)"
+                  placeholder="Wybierz lokalizację..."
+                />
+                <p class="building-map__muted">
+                  Rogów: {{ room.points?.length }}. Przeciągnij róg, aby go przesunąć.
+                  Prawy klik na ścianie dodaje róg, na rogu usuwa.
+                </p>
+              </div>
+            </app-card>
+          }
+
+          @if (!editMode()) {
+            @if (selectedAsset(); as item) {
+              <app-card [title]="item.name" [subtitle]="item.inventory_number">
+                <div class="building-map__form">
+                  @if (canMove()) {
+                    <app-select label="Przenieś do…" [options]="locationOptions()" [ngModel]="item.location"
+                                (ngModelChange)="moveTo(item, $event)" />
+                  }
+                  @if (canManage()) {
+                    <app-button size="sm" variant="secondary" (clicked)="toggleContainer(item)">
+                      {{ item.is_container ? 'To już nie jest szafka' : 'Może przechowywać rzeczy' }}
+                    </app-button>
+                  }
+                  @if (item.is_container) {
+                    <p class="building-map__muted">Zawartość (upuść zasób na kwadrat, aby włożyć):</p>
+                    <ul class="building-map__list">
+                      @for (a of contents(); track a.asset) {
+                        <li class="building-map__asset" [attr.draggable]="canMove()" (dragstart)="onDragStart($event, a.asset)">{{ a.name }}</li>
+                      }
+                    </ul>
+                  }
+                  <app-button size="sm" variant="ghost" (clicked)="selectedAssetId.set(null)">Zamknij</app-button>
+                </div>
+              </app-card>
+            }
+
+            @if (unplaced().length) {
+              <app-card title="Nierozmieszczone">
+                <ul class="building-map__list">
+                  @for (a of unplaced(); track a.asset) {
+                    <li class="building-map__asset" [attr.draggable]="canMove()" (dragstart)="onDragStart($event, a.asset)">
+                      <strong>{{ a.name }}</strong>
+                      <span class="building-map__muted">{{ a.inventory_number }}</span>
+                    </li>
+                  }
+                </ul>
+              </app-card>
+            }
+
+            <app-card title="Wyszukaj zasób">
+              <app-input
+                placeholder="Szukaj po nazwie, numerze..."
+                [ngModel]="searchQuery()"
+                (ngModelChange)="onSearchChange($event)"
+              />
+              @if (searchLoading()) {
+                <p class="building-map__muted">Szukanie...</p>
+              } @else if (searchResults().length) {
+                <ul class="building-map__search">
+                  @for (a of searchResults(); track a.id) {
+                    <li>
+                      <button type="button" class="building-map__search-item" (click)="locateAsset(a)"
+                              [attr.draggable]="canMove()" (dragstart)="onDragStart($event, a.id)">
+                        <span class="building-map__search-name">{{ a.name }}</span>
+                        <span class="building-map__search-sub">{{ a.inventory_number }}</span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            </app-card>
+
+            @if (selectedRoomId()) {
+              <app-card [title]="selectedRoomLabel()" subtitle="Wyposażenie pomieszczenia">
+                @if (assetsLoading()) {
+                  <app-loader size="sm" text="Ładowanie zasobów..." />
+                } @else {
+                  <h4 class="building-map__section-title">Zasoby</h4>
+                  @if (roomAssets().length) {
+                    <ul class="building-map__list">
+                      @for (a of roomAssets(); track a.id) {
+                        <li class="building-map__asset" (click)="goToAsset(a)"
+                            [attr.draggable]="canMove()" (dragstart)="onDragStart($event, a.id)">
+                          <div>
+                            <strong>{{ a.name }}</strong>
+                            <div class="building-map__muted">{{ a.inventory_number }}</div>
+                          </div>
+                          <app-badge
+                            [variant]="
+                            a.status === 'operational' ? 'success' :
+                            a.status === 'damaged' ? 'danger' :
+                            a.status === 'under_repair' ? 'warning' : 'default'
+                          "
+                          >
+                            {{ a.status | statusLabel }}
+                          </app-badge>
+                        </li>
+                      }
+                    </ul>
+                  } @else {
+                    <app-empty-state title="Brak zasobów" message="W tym pomieszczeniu nie ma zasobów." />
+                  }
+                }
+              </app-card>
+            }
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

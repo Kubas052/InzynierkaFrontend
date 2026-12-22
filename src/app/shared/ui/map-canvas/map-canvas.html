@@ -1,0 +1,160 @@
+<div class="map-canvas" [class.map-canvas--edit]="editMode">
+  <svg
+    #svg
+    [attr.viewBox]="'0 0 ' + width + ' ' + height"
+    [attr.width]="width"
+    [attr.height]="height"
+    xmlns="http://www.w3.org/2000/svg"
+    class="map-canvas__svg"
+    (mousedown)="onSvgMouseDown($event)"
+    (contextmenu)="onContextMenu($event)"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop($event)"
+  >
+    <rect x="0" y="0" [attr.width]="width" [attr.height]="height" fill="var(--surface-secondary)" />
+
+    @if (outline.length) {
+      <polygon class="map-canvas__outline" [attr.points]="pointsToString(outline)" />
+    }
+
+    @for (wall of walls; track $index) {
+      <line
+        [attr.x1]="wall.x1"
+        [attr.y1]="wall.y1"
+        [attr.x2]="wall.x2"
+        [attr.y2]="wall.y2"
+        [attr.stroke-width]="wall.thickness || 4"
+        stroke="var(--text-primary)"
+        stroke-linecap="round"
+      />
+    }
+
+    @for (room of rooms; track room.id) {
+      <g
+        (click)="onRoomClick($event, room)"
+        (mousedown)="onRoomMouseDown($event, room)"
+        (mouseenter)="hoveredRoomId.set(room.id)"
+        (mouseleave)="hoveredRoomId.set(null)"
+        class="map-canvas__room"
+        [class.map-canvas__room--selected]="isSelected(room)"
+        [class.map-canvas__room--highlighted]="isHighlighted(room)"
+        [class.map-canvas__room--editable]="editMode"
+        [class.map-canvas__room--deletable]="editMode && tool === 'delete'"
+      >
+        <title>{{ roomInfo(room) }}</title>
+        @if (isPolygon(room)) {
+          <polygon [attr.points]="pointsToString(room.points!)" />
+        } @else {
+          <rect
+            [attr.x]="room.x"
+            [attr.y]="room.y"
+            [attr.width]="room.width"
+            [attr.height]="room.height"
+            rx="4"
+            ry="4"
+          />
+        }
+
+        <text
+          [attr.x]="getRoomCenter(room).x"
+          [attr.y]="getRoomCenter(room).y"
+          text-anchor="middle"
+          dominant-baseline="middle"
+          class="map-canvas__label"
+        >
+          {{ room.label }}
+        </text>
+
+      </g>
+    }
+
+    @for (o of openings; track $index) {
+      <rect
+        class="map-canvas__opening"
+        [class.map-canvas__opening--window]="o.kind === 'windows'"
+        [attr.x]="o.item.x - o.item.width / 2"
+        [attr.y]="o.item.y - 4"
+        [attr.width]="o.item.width"
+        height="8"
+        [attr.transform]="'rotate(' + (o.item.rotation || 0) + ' ' + o.item.x + ' ' + o.item.y + ')'"
+        (mousedown)="onOpeningMouseDown($event, o.kind, o.index)"
+      />
+    }
+
+    @for (stair of stairs; track $index) {
+      <g class="map-canvas__block" (mousedown)="onBlockMouseDown($event, 'stairs', $index)">
+        <rect [attr.x]="stair.x" [attr.y]="stair.y" [attr.width]="stair.width" [attr.height]="stair.height" />
+        <text [attr.x]="stair.x + stair.width / 2" [attr.y]="stair.y + stair.height / 2" text-anchor="middle" dominant-baseline="middle" class="map-canvas__symbol">↕</text>
+      </g>
+    }
+
+    @for (elevator of elevators; track $index) {
+      <g class="map-canvas__block" (mousedown)="onBlockMouseDown($event, 'elevators', $index)">
+        <rect [attr.x]="elevator.x" [attr.y]="elevator.y" [attr.width]="elevator.width" [attr.height]="elevator.height" />
+        <text [attr.x]="elevator.x + elevator.width / 2" [attr.y]="elevator.y + elevator.height / 2" text-anchor="middle" dominant-baseline="middle" class="map-canvas__symbol">E</text>
+      </g>
+    }
+
+    @for (a of assets; track a.asset) {
+      @if (a.x !== null && a.container === null) {
+        <g
+          class="map-canvas__asset"
+          [attr.pointer-events]="editMode ? 'none' : 'all'"
+          [attr.transform]="'translate(' + (assetDrag()?.id === a.asset ? assetDrag()!.x : a.x) + ' ' + (assetDrag()?.id === a.asset ? assetDrag()!.y : a.y) + ')'"
+          (mousedown)="onAssetMouseDown($event, a)"
+          (contextmenu)="onAssetMenu($event, a)"
+        >
+          <title>{{ a.name }} ({{ a.inventory_number }})</title>
+          <rect x="-8" y="-8" width="16" height="16" rx="2" />
+          <text text-anchor="middle" dominant-baseline="central">{{ a.is_container ? contentCount(a) : a.name.charAt(0).toUpperCase() }}</text>
+        </g>
+      }
+    }
+
+    @if (editMode && tool === 'select' && selectedRoom; as room) {
+      @for (point of points(room); track $index) {
+        <circle [attr.cx]="point.x" [attr.cy]="point.y" r="7" class="map-canvas__handle map-canvas__handle--vertex"
+                (mousedown)="startDrag($event, 'vertex', room, $index)"
+                (contextmenu)="removeCorner($event, room, $index)" />
+      }
+    }
+
+    @if (drawing(); as d) {
+      <rect
+        [attr.x]="Math.min(d.x1, d.x2)"
+        [attr.y]="Math.min(d.y1, d.y2)"
+        [attr.width]="Math.abs(d.x2 - d.x1)"
+        [attr.height]="Math.abs(d.y2 - d.y1)"
+        fill="var(--primary-light)"
+        stroke="var(--primary)"
+        stroke-width="2"
+        stroke-dasharray="6 4"
+        pointer-events="none"
+      />
+    }
+
+    @if (hoveredRoomId() && !editMode) {
+      @for (room of rooms; track room.id) {
+        @if (room.id === hoveredRoomId()) {
+          <g pointer-events="none">
+            <rect
+              [attr.x]="getRoomCenter(room).x - Math.max(room.label.length * 4 + 8, 40)"
+              [attr.y]="getRoomCenter(room).y - 40"
+              [attr.width]="Math.max(room.label.length * 8 + 16, 80)"
+              height="22"
+              rx="4"
+              ry="4"
+              fill="var(--text-primary)"
+            />
+            <text
+              [attr.x]="getRoomCenter(room).x - Math.max(room.label.length * 4, 32)"
+              [attr.y]="getRoomCenter(room).y - 25"
+              fill="var(--text-inverse)"
+              font-size="11"
+            >{{ room.label }}</text>
+          </g>
+        }
+      }
+    }
+  </svg>
+</div>
